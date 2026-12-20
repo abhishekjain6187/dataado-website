@@ -9,6 +9,13 @@ published separately to the **`dataado-website`** repo, which GitHub Pages serve
 `dataado-website` repo, so `index.html` lands at that repo's root. Everything here ships; nothing
 outside here does.
 
+**Do NOT sync by deleting what is already there.** The published repo holds one file this folder
+deliberately does not: **`CNAME`**, containing `dataado.com`. That file is what binds the custom
+domain, and GitHub Pages recreates it from the repo on every build — so a publish that mirrors this
+folder and removes anything else drops the domain, and the site starts answering on
+`abhishekjain6187.github.io` instead. It is kept out of this folder on purpose: the domain belongs to
+the deployment, not to the source. Add files, change files, but leave `CNAME` alone.
+
 ```
 index.html              the page (fonts and the interactive demo are inlined)
 404.html                served by GitHub Pages for any unmatched path
